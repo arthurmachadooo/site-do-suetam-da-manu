@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disck Kentucky</title>
+    <link rel="stylesheet" href="style.css">
+    
+       
+</head>
+
+<body>
+<header>
+    <div class="logo">
+        <img src="imagens/KEN.png" alt="Logo">
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="estoque.html">Coleções</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="carrinho.html">Carrinho</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home" class="pagina">
+    <section class="titulo">
+        <img id="banner" src="imagens/DISK KENTUCKY.png" alt="banner">
+    </section>
+
+    <section class="produtos">
+        <div class="produto">
+            <img src="imagens/vodka ruim.png" alt="Produto 1">
+            <h3>VODKA UM POUCO BOSTA</h3>
+            <p>A partir de R$ 10,00</p>
+            <button data-nome="VODKA UM POUCO BOSTA" data-imagem="imagens/vodka ruim.png">COMPRAR</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/vodka ruim 2.png" alt="Produto 2">
+            <h3>VODKA BOSTA</h3>
+            <p>A partir de R$ 10,00</p>
+            <button data-nome="VODKA BOSTA" data-imagem="imagens/vodka ruim 2.png">COMPRAR</button>
+        </div>
+
+        <div class="produto">
+            <img src="imagens/vodka ruim 3.jpg" alt="Produto 3">
+            <h3>VODKA MERDA</h3>
+            <p>A partir de R$ 10,00</p>
+            <button data-nome="VODKA MERDA" data-imagem="imagens/vodka ruim 3.jpg">COMPRAR</button>
+        </div>
+    </section>
+</section>
+
+<div class="janela-produto" id="janela-produto">
+    <div class="conteudo-janela">
+        <img src="" id="imagem-produto">
+        <div class="detalhes">
+            <h3 id="nome-produto"></h3>
+            <p id="preco-produto">Selecione um tamanho</p>
+
+            <div class="tamanhos" id="opcoes-tamanho">
+                <div data-tamanho="PP">200ML</div>
+                <div data-tamanho="P">300ML</div>
+                <div data-tamanho="M">500ML</div>
+                <div data-tamanho="G">700ML</div>
+                <div data-tamanho="GG">1L</div>
+            </div>
+
+            <button id="adicionar-carrinho">Adicionar ao Carrinho</button>
+            <button id="fechar-janela">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<div id="mensagem-carrinho" class="mensagem-carrinho">Item adicionado ao carrinho!</div>
+
+<footer>
+    <p>&copy; Todos direitos a Suetam e Manu Bittencourt. <a id="contato" href="https://wa.me/5551998190603" target="_blank"><br>☎️ CLIQUE AQUI PARA CONTATO</a></p>
+</footer>
+
+<script>
+const janelaProduto = document.getElementById('janela-produto');
+const imagemProduto = document.getElementById('imagem-produto');
+const nomeProduto = document.getElementById('nome-produto');
+const precoProduto = document.getElementById('preco-produto');
+const fecharJanela = document.getElementById('fechar-janela');
+const adicionarCarrinho = document.getElementById('adicionar-carrinho');
+const mensagemCarrinho = document.getElementById('mensagem-carrinho');
+const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+const precosPorTamanho = { "PP": 10, "P": 15, "M": 20, "G": 30, "GG": 35 };
+let tamanhoSelecionado = null;
+let precoBase = 0;
+
+document.querySelectorAll('.produto button').forEach((botao) => {
+    botao.addEventListener('click', () => {
+        imagemProduto.src = botao.getAttribute('data-imagem');
+        nomeProduto.textContent = botao.getAttribute('data-nome');
+        precoProduto.textContent = "Selecione um tamanho";
+        janelaProduto.style.display = 'flex';
+    });
+});
+
+document.querySelectorAll('.tamanhos div').forEach((opcao) => {
+    opcao.addEventListener('click', () => {
+        document.querySelectorAll('.tamanhos div').forEach((item) => item.classList.remove('selecionado'));
+        opcao.classList.add('selecionado');
+        tamanhoSelecionado = opcao.getAttribute('data-tamanho');
+        precoBase = precosPorTamanho[tamanhoSelecionado];
+        precoProduto.textContent = `Preço: R$ ${precoBase},00`;
+    });
+});
+
+fecharJanela.addEventListener('click', () => janelaProduto.style.display = 'none');
+
+adicionarCarrinho.addEventListener('click', () => {
+    if (!tamanhoSelecionado) return alert("Selecione um tamanho.");
+    
+    carrinho.push({ nome: nomeProduto.textContent, preco: precoBase, imagem: imagemProduto.src, tamanho: tamanhoSelecionado });
+    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    
+    mensagemCarrinho.style.display = 'block';
+    setTimeout(() => mensagemCarrinho.style.display = 'none', 3000);
+
+    janelaProduto.style.display = 'none';
+});
+</script>
+</body>
+</html>
